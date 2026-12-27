@@ -480,49 +480,21 @@
             .xmas-photos { min-height: 0; height: auto; aspect-ratio: 5 / 4; max-width: 520px; width: 100%; margin: 0 auto; }
         }
 
-        /* ---------- Feira de Inverno (Lajeosa do Dão) ---------- */
-        .feira {
-            padding: 0;
-            background: radial-gradient(ellipse at 15% 10%, rgba(255,207,150,0.22), transparent 55%), linear-gradient(160deg, #4a3129, #2e1f1b);
-            color: #f6eadf;
-            position: relative;
-            overflow: hidden;
+        /* ---------- Feiras: recordação de Lajeosa do Dão ---------- */
+        .feira-recap { margin-top: 3rem; padding-top: 2.6rem; border-top: 1px solid rgba(59,42,38,0.14); }
+        .feira-recap h3 { font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin: 0.3rem 0 1rem; line-height: 1.2; }
+        .feira-recap-top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 2.4rem; align-items: center; }
+        .feira-obrigado { margin: 1.4rem 0; padding: 1.2rem 1.4rem; background: #f6e2cf; border-left: 4px solid #b0654b; border-radius: 0 1rem 1rem 0; color: #3b2a26; }
+        .feira-recap video { width: 100%; max-width: 320px; justify-self: center; aspect-ratio: 9 / 16; border-radius: 1.2rem; background: #2a1c18; box-shadow: 0 20px 45px rgba(59,42,38,0.28); }
+        .feira-fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin-top: 2rem; }
+        .feira-fotos a { display: block; border-radius: 0.9rem; overflow: hidden; }
+        .feira-fotos img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; transition: transform 0.25s ease; }
+        .feira-fotos a:hover img { transform: scale(1.05); }
+        @media (max-width: 760px) {
+            .feira-recap-top { grid-template-columns: 1fr; }
+            .feira-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        .feira-inner {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 3rem;
-            align-items: center;
-            padding: 3.6rem 0;
-        }
-        .feira .eyebrow { background: rgba(255,255,255,0.12); color: #ffe2b8; }
-        .feira h2 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); color: #fff; margin-bottom: 1rem; }
-        .feira h2 em { color: #ffcf96; font-style: italic; }
-        .feira p { max-width: 32rem; font-size: 1.05rem; opacity: 0.92; }
-        .feira-status {
-            display: inline-block; margin: 0 0 1rem; padding: 0.35rem 0.9rem; border-radius: 999px;
-            background: #a3342c; color: #fff; font-weight: 500; font-size: 0.9rem;
-        }
-        .feira-status:empty { display: none; }
-        .feira-info { list-style: none; padding: 0; margin: 1.5rem 0 1.8rem; display: grid; gap: 0.6rem; max-width: 30rem; }
-        .feira-info li {
-            display: flex; gap: 0.8rem; align-items: center;
-            padding: 0.7rem 1rem; border-radius: 0.9rem; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
-        }
-        .feira-info .ico { font-size: 1.3rem; line-height: 1; }
-        .feira-info strong { display: block; font-family: var(--serif); font-size: 1.25rem; color: #ffcf96; font-weight: 600; }
-        .feira-info small { color: rgba(255,255,255,0.75); font-size: 0.85rem; }
-        .feira .btn-primary { background: #ffcf96; border-color: #ffcf96; color: #3b2a26; }
-        .feira .btn-primary:hover { background: #ffe2b8; }
-        .feira .btn-whatsapp { box-shadow: none; }
-        .feira-poster { display: block; justify-self: center; width: 100%; max-width: 400px; transform: rotate(2deg); transition: transform 0.25s ease; }
-        .feira-poster:hover { transform: rotate(0deg) scale(1.02); }
-        .feira-poster img { width: 100%; height: auto; display: block; border-radius: 1.2rem; border: 5px solid #fff; box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
-        @media (max-width: 960px) {
-            .feira-inner { grid-template-columns: 1fr; gap: 2.4rem; padding: 3rem 0; }
-            .feira-poster { max-width: 340px; }
-        }
-        @media (prefers-reduced-motion: reduce) { .feira-poster, .feira-poster:hover { transform: none; } }
+
 
         /* ---------- Luminho ---------- */
         .luminho {
@@ -818,7 +790,6 @@
         </a>
         <nav aria-label="Navegação principal">
             <a href="#natal" data-xmas data-until="2026-12-26">🎄 Natal</a>
-            <a href="#feira-inverno" data-xmas data-until="2026-12-27">🕯️ Feira de Inverno</a>
             <a href="#quem-somos">Quem Somos</a>
             <a href="#luminho">Luminho</a>
             <a href="#feiras">Feiras de Época</a>
@@ -856,29 +827,6 @@
                 <small>Cada vela é feita à mão, com atenção a cada detalhe.</small>
             </div>
         </div>
-    </div>
-</section>
-
-<section class="feira" id="feira-inverno" data-xmas data-until="2026-12-27" aria-label="Feira de Inverno em Lajeosa do Dão">
-    <div class="wrap feira-inner">
-        <div class="reveal">
-            <span class="eyebrow">Feira de Inverno · Lajeosa do Dão</span>
-            <h2>Venha conhecer-nos <em>ao vivo</em>.</h2>
-            <p class="feira-status" id="feiraStatus"></p>
-            <p>Nos dias 26 e 27 de dezembro, a Aroma Lume vai estar na Feira de Inverno de Lajeosa do Dão. Venha sentir os aromas, ver as velas de perto e escolher presentes feitos à mão em Viseu. Velas artesanais e chocolate quente à sua espera.</p>
-            <ul class="feira-info">
-                <li><span class="ico" aria-hidden="true">📅</span><span><strong>26 e 27 de dezembro</strong><small>Sábado e domingo</small></span></li>
-                <li><span class="ico" aria-hidden="true">📍</span><span><strong>Lajeosa do Dão</strong><small>Feira de Inverno</small></span></li>
-                <li><span class="ico" aria-hidden="true">🕯️</span><span><strong>Velas artesanais &amp; chocolate quente</strong><small>Feito à mão em Viseu</small></span></li>
-            </ul>
-            <div class="cta-group">
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Lajeosa+do+D%C3%A3o" class="btn btn-primary" target="_blank" rel="noopener">Como chegar</a>
-                <a class="btn btn-whatsapp wa-link" data-msg="Olá Aroma Lume! Vi que vão estar na Feira de Inverno de Lajeosa do Dão 🕯️" href="https://wa.me/351927873574" target="_blank" rel="noopener">Falar connosco no WhatsApp</a>
-            </div>
-        </div>
-        <a class="feira-poster reveal" href="img/feira-inverno-lajeosa-2026-grande.jpg" target="_blank" rel="noopener" aria-label="Ver o cartaz da Feira de Inverno em tamanho grande">
-            <img src="img/feira-inverno-lajeosa-2026.jpg" alt="Cartaz Aroma Lume: o Luminho numa banca de feira com velas e uma caneca de chocolate quente. Feira de Inverno, Lajeosa do Dão, 26 e 27 de dezembro." width="900" height="1205" loading="lazy">
-        </a>
     </div>
 </section>
 
@@ -999,6 +947,30 @@
                     <span class="badge-soft">Páscoa</span>
                     <div class="mini-title">Mercados de Páscoa</div>
                     <p>Fragrâncias suaves e delicadas para celebrar renovações, encontros e momentos especiais em família.</p>
+                </div>
+            </div>
+            <div class="feira-recap" id="feira-lajeosa-2026">
+                <div class="feira-recap-top">
+                    <div>
+                        <div class="section-sub">Feira de Inverno · Lajeosa do Dão 2026</div>
+                        <h3>Obrigado, Lajeosa!</h3>
+                        <p>Nos dias 26 e 27 de dezembro estivemos na Feira de Inverno de Lajeosa do Dão. Encerramos a nossa participação de coração cheio. Obrigado a todos os que passaram pela nossa banca.</p>
+                        <p class="feira-obrigado"><strong>Um agradecimento especial aos Bombeiros Voluntários</strong>, que organizaram tudo e deixaram o espaço sempre com muita alegria.</p>
+                        <p>Moramos cá, e esta é a nossa terrinha: contem connosco em todas as feiras que aqui se fizerem. 🕯️</p>
+                    </div>
+                    <video controls playsinline preload="none" poster="img/feiras/lajeosa-2026/video-capa.jpg" aria-label="Vídeo da Aroma Lume na Feira de Inverno de Lajeosa do Dão">
+                        <source src="img/feiras/lajeosa-2026/feira.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="feira-fotos">
+                    <a href="img/feiras/lajeosa-2026/fogueira.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/fogueira.jpg" alt="A fogueira da feira ao anoitecer, vista da banca Aroma Lume" loading="lazy"></a>
+                    <a href="img/feiras/lajeosa-2026/bombeiros.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/bombeiros.jpg" alt="Preparação da fogueira no recinto, vista da nossa banca" loading="lazy"></a>
+                    <a href="img/feiras/lajeosa-2026/aldeia.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/aldeia.jpg" alt="A feira vista do ar, com a fogueira ao centro" loading="lazy"></a>
+                    <a href="img/feiras/lajeosa-2026/banca.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/banca.jpg" alt="A banca Aroma Lume entre as casinhas de madeira" loading="lazy"></a>
+                    <a href="img/feiras/lajeosa-2026/preparar.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/preparar.jpg" alt="A preparar a banca numa manhã de sol" loading="lazy"></a>
+                    <a href="img/feiras/lajeosa-2026/velas.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/velas.jpg" alt="Velas e lembranças artesanais na banca" loading="lazy"></a>
+                    <a href="img/feiras/lajeosa-2026/noite.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/noite.jpg" alt="A banca e a casa dos presentes iluminadas à noite" loading="lazy"></a>
+                    <a href="img/feiras/lajeosa-2026/tarde.jpg" target="_blank" rel="noopener"><img src="img/feiras/lajeosa-2026/tarde.jpg" alt="A banca ao fim da tarde" loading="lazy"></a>
                 </div>
             </div>
         </div>
@@ -1762,20 +1734,6 @@
                 });
                 document.fonts.ready.then(draw);
             }
-        })();
-
-
-        // Feira de Inverno: contagem de dias até à feira
-        (function () {
-            var el = document.getElementById("feiraStatus");
-            if (!el) return;
-            var now = new Date();
-            var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            var start = new Date(2026, 11, 26), end = new Date(2026, 11, 27);
-            var days = Math.round((start - today) / 86400000);
-            if (today >= start && today <= end) el.textContent = "✨ Estamos na feira hoje!";
-            else if (days === 1) el.textContent = "É já amanhã!";
-            else if (days > 1) el.textContent = "Faltam " + days + " dias";
         })();
 
 
