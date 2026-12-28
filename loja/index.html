@@ -238,6 +238,7 @@
         .qty-input { width: 100%; padding: 0.6rem 0.8rem; border-radius: 0.8rem; border: 1px solid rgba(176, 101, 75, 0.25); background: var(--bg); }
 
         .product-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: #4d332a; line-height: 1.2; }
+        .product-custom { font-size: 0.85rem; background: #f6e2cf; border-radius: 0.7rem; padding: 0.6rem 0.8rem; margin: 0.6rem 0; }
         .product-desc { font-size: 0.88rem; color: var(--muted); }
         .product-price { font-size: 1.2rem; font-weight: 500; color: var(--primary); margin-top: auto; padding-top: 0.3rem; }
 
@@ -716,7 +717,7 @@ const ESSENCIAS = [
     "Maçã & Canela"
 ];
 
-const CATEGORIAS = ["Kits", "Velas", "Bubbles"];
+const CATEGORIAS = ["Pronta entrega", "Kits", "Velas", "Bubbles"];
 
 // Filtro especial de Natal (aparece até à data indicada)
 const NATAL_ATE = new Date("2026-12-26T23:59:59");
@@ -725,6 +726,12 @@ const NATAL_ATIVO = new Date() <= NATAL_ATE;
 /* tiers: preço por unidade conforme a quantidade total desse produto no carrinho
    [quantidade mínima, preço por unidade] */
 const products = [
+    { id: 14, name: "Kit Coração de Ano Novo", price: 12.00, category: "Pronta entrega", pronta: true, isNew: true,
+      desc: "Vela coração de dois pavios, uma boneca decorativa com coroa de flores e um frasquinho com 10 fósforos, numa caixa com janela e laço de cetim.", image: "fotos/kit-coracao-boneca.jpg" },
+    { id: 15, name: "Kit Coração Esperança", price: 15.00, category: "Pronta entrega", pronta: true, isNew: true,
+      desc: "Vela coração de dois pavios, uma vela bubble na sua caixinha de Ano Novo e um frasquinho com 10 fósforos, numa caixa com janela e laço de cetim.", image: "fotos/kit-coracao-bubble.jpg" },
+    { id: 16, name: "Kit Brinde ao Novo Ano", price: 8.00, category: "Pronta entrega", pronta: true, isNew: true,
+      desc: "Uma vela em lata 2027 e uma vela bubble, num saquinho kraft castanho com janela e laço de cetim.", image: "fotos/kit-lata-bubble.jpg" },
     { id: 13, name: "Kit Aconchego", price: 25.00, oldPrice: 28.99, category: "Kits", natal: true, featured: true,
       desc: "Combinação de vela coração e vela lótus com base. A base pode ser enfeitada com fita e laço.",
       image: "fotos/kit-aconchego-destaque.jpg" },
@@ -835,11 +842,12 @@ function renderProducts() {
                 ${p.desc ? `<p class="product-desc">${esc(p.desc)}</p>` : ""}
                 <div class="product-price">${p.tiers ? "desde " + fmt(p.tiers[p.tiers.length - 1][1]) + " <small>/un.</small>" : p.oldPrice ? `<s class="old-price">${fmt(p.oldPrice)}</s> ${fmt(p.price)} <span class="promo">Promoção</span>` : fmt(p.price)}</div>
                 ${tiersHtml(p)}
+                ${p.pronta ? `<p class="product-custom">🎨 <strong>Artes personalizáveis:</strong> escreva nas observações da encomenda o que quer (nomes, datas ou frase). Prazo confirmado no WhatsApp.</p>` : `
                 <label for="ess-${p.id}">Essência</label>
                 <select id="ess-${p.id}" data-essence-for="${p.id}">
                     <option value="">Escolha a essência…</option>
                     ${options}
-                </select>
+                </select>`}
                 <label for="qtd-${p.id}">Quantidade</label>
                 <input id="qtd-${p.id}" class="qty-input" type="number" min="1" max="999" value="1" inputmode="numeric" data-qty-for="${p.id}">
                 <button class="add-to-cart" data-add="${p.id}">Adicionar ao carrinho</button>
@@ -850,14 +858,14 @@ function renderProducts() {
 
 function addToCart(id) {
     const select = document.querySelector(`[data-essence-for="${id}"]`);
-    const essencia = select.value;
-    if (!essencia) {
+    const essencia = select ? select.value : "";
+    if (select && !essencia) {
         select.classList.add("invalid");
         select.focus();
         showToast("Escolha uma essência antes de adicionar.");
         return;
     }
-    select.classList.remove("invalid");
+    if (select) select.classList.remove("invalid");
     const qInput = document.querySelector(`[data-qty-for="${id}"]`);
     const n = Math.max(1, Math.min(999, parseInt(qInput.value, 10) || 1));
     qInput.value = 1;
@@ -897,7 +905,7 @@ function updateCart() {
                 ${p.image ? `<img src="${esc(p.image)}" alt="">` : `<img src="../1000007280-removebg-preview.png" alt="" style="background:var(--cream)">`}
                 <div>
                     <div class="cart-item-title">${esc(p.name)}</div>
-                    <div class="cart-item-essence">Essência: ${esc(i.essencia)}</div>
+                    <div class="cart-item-essence">${p.pronta ? "Pronta entrega · artes personalizáveis" : "Essência: " + esc(i.essencia)}</div>
                     <div class="cart-item-price">${fmt(up * i.quantity)}${p.tiers ? ` <small style="color:var(--muted);font-weight:400">(${fmt(up)}/un.)</small>` : ""}</div>
                     <div class="qty">
                         <button type="button" data-qty="${idx}" data-delta="-1" aria-label="Diminuir">−</button>
@@ -948,7 +956,7 @@ function checkout() {
     cart.forEach((i) => {
         const p = products.find((x) => x.id === i.id);
         const up = unitPrice(p, qtyOf(p.id));
-        linhas.push(`• ${i.quantity}x ${p.name} (${i.essencia}) – ${fmt(up)}/un. = ${fmt(up * i.quantity)}`);
+        linhas.push(`• ${i.quantity}x ${p.name} (${p.pronta ? "pronta entrega" : i.essencia}) – ${fmt(up)}/un. = ${fmt(up * i.quantity)}`);
     });
     linhas.push("", `*Subtotal:* ${fmt(subtotal())} (+ portes a confirmar)`, "");
     linhas.push(`*Nome:* ${$("c-nome").value.trim()}`);
